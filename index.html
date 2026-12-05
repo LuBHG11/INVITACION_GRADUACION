@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Graduación · Luciana Huamaní</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:wght@700;800;900&family=Montserrat:wght@300;400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  --p0:#12062b; --p1:#2a0f58; --p2:#4a1d8f; --lav:#d9c9f5;
+  --gold:#d4af37; --gold2:#f6e0a0; --cream:#fbf7ee; --ink:#2a0f58; --txt:#efe7ff; --mut:#b9a6d9;
+  --head:'Cinzel',Georgia,serif; --deco:'Cinzel Decorative','Cinzel',serif; --nm:'Playfair Display',Georgia,serif; --body:'Montserrat',system-ui,sans-serif; --script:'Pinyon Script',cursive;
+  --goldg:linear-gradient(135deg,#a8821c,#f6e0a0 45%,#d4af37 70%,#8f6d12);
+  color-scheme:dark;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--p0);color:var(--txt);font-family:var(--body);font-weight:300;line-height:1.7;overflow-x:hidden}
+.stage{width:100%;max-width:520px;margin:0 auto;min-height:100svh}
+@media(min-width:700px){
+  body{background:radial-gradient(circle at 50% 0,#4a1d8f,#12062b 70%)}
+  .stage{box-shadow:0 0 90px rgba(212,175,55,.2);border-left:1px solid rgba(212,175,55,.25);border-right:1px solid rgba(212,175,55,.25)}
+}
+.gold{background:var(--goldg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.script{font-family:var(--script);font-weight:400}
+.eyebrow{font:600 .72rem var(--body);letter-spacing:.35em;text-transform:uppercase;color:var(--gold)}
+.sep{width:90px;height:1px;margin:1.6rem auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+/* ---------- SOBRE ---------- */
+#intro{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 30%,#4a1d8f,#12062b 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;padding:1.5rem;transition:opacity 1s,visibility 1s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .cap{width:64px;filter:drop-shadow(0 0 12px rgba(246,224,160,.6))}
+#intro h2{font:400 clamp(1.9rem,8vw,2.6rem)/1.35 var(--script);margin:0;text-align:center;color:var(--gold2)}
+.env{position:relative;width:min(86vw,380px);aspect-ratio:1.5;cursor:pointer;perspective:900px;filter:drop-shadow(0 22px 32px rgba(0,0,0,.6));animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.env .eb,.env .front{position:absolute;inset:0;border-radius:6px}
+.env .eb{background:linear-gradient(135deg,#8d72c4,#c9b6ee)}
+.env .letter{position:absolute;left:8%;right:8%;top:6%;bottom:6%;background:var(--cream);border-radius:4px;display:grid;place-items:center;text-align:center;font:400 1.3rem/1.35 var(--script);color:var(--ink);transition:transform 1s .5s;z-index:1;padding:.5rem;border:1px solid var(--gold)}
+.env .front{z-index:2;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);background:linear-gradient(160deg,#efe6ff,#b59ee0)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:3;transform-origin:top;transition:transform .8s;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,#f3ecff,#c3adec)}
+.ribbon{position:absolute;inset:0;z-index:4;pointer-events:none;transition:opacity .4s;width:100%;height:100%}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .letter{transform:translateY(-62%);z-index:5}
+.env.open .ribbon{opacity:0}
+.click{font:600 clamp(1rem,4.5vw,1.3rem) var(--head);letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+/* ---------- PRINCIPAL ---------- */
+#dark{background:linear-gradient(#12062b,#2a0f58 55%,#12062b);text-align:center;padding:3rem 1.6rem 4rem;overflow:hidden}
+#dark>*+*{margin-top:0}
+.mini-env{width:74%;max-width:300px;margin:0 auto 2rem;display:block;filter:drop-shadow(0 12px 20px rgba(0,0,0,.5))}
+
+/* ---- INNOVA + nombre ---- */
+.class{font:900 clamp(1.7rem,8.2vw,2.7rem)/1.2 var(--deco);letter-spacing:.1em;white-space:nowrap;margin:.6rem 0 1.5rem;color:var(--gold2);text-shadow:0 0 26px rgba(212,175,55,.6)}
+.class .ch{display:inline-block;opacity:0;transform:translateY(30px) rotateX(90deg)}
+.class.in .ch{animation:chin .8s cubic-bezier(.2,.9,.3,1.3) forwards;animation-delay:calc(var(--i)*.09s + .3s)}
+.class .q{font-weight:400;color:var(--gold);opacity:.85;font-size:.8em}
+@keyframes chin{to{opacity:1;transform:none}}
+.name{font:900 clamp(2.2rem,11.5vw,3.5rem)/1.12 var(--nm);letter-spacing:.01em;margin:0 0 1.5rem;filter:drop-shadow(0 2px 14px rgba(212,175,55,.4))}
+.name span{display:block}
+.name .ap{font-size:.82em;font-weight:700;margin-top:.2rem;letter-spacing:.04em}
+.name.shine{background:linear-gradient(100deg,#a8821c 0%,#f6e0a0 22%,#d4af37 38%,#fff8dc 50%,#d4af37 62%,#a8821c 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.cap2{width:56px;margin:0 auto 1.2rem;display:block;animation:capf 3.5s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(246,224,160,.6))}
+@keyframes capf{50%{transform:translateY(-8px) rotate(5deg)}}
+.sep.rv{width:0;transition:width 1.4s .2s,opacity .9s}
+.sep.rv.in{width:90px}
+
+/* ---- Fotos dinámicas ---- */
+.polas{display:grid;grid-template-columns:repeat(6,1fr);margin:0 -.2rem 4.4rem;padding-top:5.5rem;perspective:900px;position:relative;z-index:1}
+.pola{position:relative;background:#fff;padding:8px 8px 34px;box-shadow:0 14px 30px rgba(0,0,0,.55);cursor:pointer;opacity:0;transform:translate(var(--x,0),70px) rotate(calc(var(--r)*3)) scale(.8);transition:opacity .9s,transform 1s cubic-bezier(.2,.9,.3,1.2),box-shadow .5s}
+.pola::before{content:'';position:absolute;top:-13px;left:50%;width:74px;height:24px;margin-left:-37px;background:rgba(246,224,160,.8);transform:rotate(-4deg);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.pola::after{content:attr(data-cap);position:absolute;left:0;right:0;bottom:5px;text-align:center;font:400 1.25rem/1 var(--script);color:var(--ink)}
+.pola.in{opacity:1;transform:rotate(var(--r));animation:fl 6s ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes fl{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(calc(var(--r) + 2deg)) translateY(-12px)}}
+.pola.in.zoom{animation:none;transform:rotate(0) scale(1.14);z-index:10;box-shadow:0 24px 50px rgba(0,0,0,.7),0 0 30px rgba(212,175,55,.5)}
+.pola .ph{aspect-ratio:3/4;background:linear-gradient(160deg,#d9c9f5,#8d72c4);display:grid;place-items:center;font-size:3rem;overflow:hidden}
+.pola img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s}
+.pola:hover img{transform:scale(1.08)}
+.p1{grid-column:1/5;grid-row:1;--r:-7deg;--x:-60px;z-index:4}
+.p2{grid-column:3/7;grid-row:2;margin-top:-.4rem;--r:6deg;--x:60px;--dl:-2s;z-index:3}
+.p3{grid-column:1/5;grid-row:3;margin-top:-.8rem;--r:-3deg;--x:-60px;--dl:-4s;z-index:2}
+
+/* ---- Efectos ---- */
+#fx{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+#fx i{position:absolute;bottom:-20px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fff6d0,#d4af37 60%,transparent 72%);opacity:0;animation:rise var(--t) linear infinite;animation-delay:var(--dl)}
+@keyframes rise{0%{transform:translate(0,0) scale(.6);opacity:0}10%{opacity:.85}90%{opacity:.5}100%{transform:translate(var(--dx),-110vh) scale(1.1);opacity:0}}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--goldg);z-index:60}
+.conf{position:fixed;z-index:70;width:9px;height:14px;pointer-events:none;top:50%;left:50%}
+.pill{position:relative;overflow:hidden;animation:glow 2.6s ease-in-out infinite}
+.pill::after{content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(246,224,160,.6),transparent);transform:skewX(-20deg);animation:sweep 3.2s infinite}
+@keyframes sweep{0%{left:-70%}60%,100%{left:140%}}
+@keyframes glow{50%{box-shadow:0 0 22px rgba(212,175,55,.65)}}
+.timer span{will-change:transform}
+
+.grad{position:relative;z-index:5;font-size:.95rem;line-height:1.8;margin:0 auto;max-width:32ch;color:var(--txt)}
+.grad small{display:block;font:600 .7rem var(--body);letter-spacing:.3em;text-transform:uppercase;color:var(--mut);margin-bottom:.5rem}
+.grad b{display:block;font:700 1.15rem/1.5 var(--head);letter-spacing:.08em;color:var(--gold2);text-transform:uppercase}
+
+
+.player{margin:0 auto 3.4rem;max-width:320px;padding:1.2rem 1rem;border:1px solid rgba(212,175,55,.35);border-radius:18px;background:rgba(255,255,255,.04)}
+.wave{display:flex;align-items:center;justify-content:center;gap:2px;height:36px}
+.wave i{width:2px;background:var(--gold);border-radius:2px;height:var(--h)}
+.playing .wave i{animation:wv .9s ease-in-out infinite alternate;animation-delay:calc(var(--d)*1s)}
+@keyframes wv{to{height:calc(var(--h)*.3)}}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:1.8rem;margin-top:.9rem;color:var(--gold2)}
+.playbtn{width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:none;color:var(--gold2);font-size:1rem;cursor:pointer}
+
+.celebra{font:400 clamp(2.1rem,9vw,2.7rem)/1.3 var(--script);margin:0 0 .6rem;color:var(--gold2)}
+.dia{font:600 .8rem var(--body);letter-spacing:.3em;text-transform:uppercase;margin:0 0 2rem;color:var(--txt)}
+.timer{display:flex;justify-content:center;align-items:flex-start;gap:.5rem}
+.timer div{text-align:center;min-width:3.6rem;padding:.8rem .2rem .6rem;border:1px solid rgba(212,175,55,.35);border-radius:12px;background:rgba(255,255,255,.04)}
+.timer span{display:block;font:700 1.7rem/1.1 var(--head);color:var(--gold2)}
+.timer small{display:block;margin-top:.3rem;font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.timer em{display:none}
+
+/* video */
+#vid{margin-top:3.6rem}
+#vid h3{font:700 clamp(1.3rem,6vw,1.7rem) var(--head);letter-spacing:.12em;text-transform:uppercase;margin:.6rem 0 1.6rem}
+.vbox{border:1px solid var(--gold);border-radius:14px;overflow:hidden;background:#000;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.vbox iframe,.vbox video{display:block;width:100%;border:0;aspect-ratio:16/9;background:#000}
+.vlink{display:inline-block;margin-top:1rem;font-size:.8rem;color:var(--gold2)}
+
+/* ---------- CLARO ---------- */
+#light{background:var(--cream);color:var(--ink);text-align:center;padding:3.4rem 1.6rem 3.6rem;border-radius:28px 28px 0 0;margin-top:-20px;position:relative}
+.blk{margin-bottom:3rem}
+.icon{width:70px;height:70px;margin:0 auto 1rem;display:block}
+#light h3{font:700 clamp(1.5rem,7vw,1.9rem)/1.3 var(--head);letter-spacing:.1em;text-transform:uppercase;margin:0 0 1rem;color:var(--ink)}
+#light h3 i{display:block;font:400 clamp(1.9rem,8.5vw,2.4rem)/1.2 var(--script);text-transform:none;letter-spacing:0;color:#9a7416}
+#light p{margin:0 0 .5rem;line-height:1.8}
+.date{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.9rem}
+.pill{display:inline-block;margin:1rem 0 0;padding:.95rem 2rem;border-radius:999px;background:var(--p1);color:var(--gold2);font:600 .78rem var(--body);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);cursor:pointer;transition:transform .2s}
+.pill:hover{transform:translateY(-2px)}
+.back{display:inline-block;margin-top:.5rem;color:var(--ink);cursor:pointer;text-decoration:underline;font-size:.9rem}
+
+/* ---------- FORMULARIO ---------- */
+#form{position:fixed;inset:0;z-index:40;background:linear-gradient(#12062b,#2a0f58);overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;padding:calc(2.4rem + env(safe-area-inset-top,0px)) 1.2rem calc(2.4rem + env(safe-area-inset-bottom,0px))}
+#form.show{opacity:1;visibility:visible}
+#form .in{max-width:460px;margin:0 auto;text-align:center}
+#form .msg{line-height:1.8;font-size:.95rem;margin:0 0 1.6rem}
+.box{background:var(--cream);color:var(--ink);border-radius:14px;padding:1.5rem 1.3rem;text-align:left;margin:0 0 1.8rem;border:1px solid var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.box label.t{display:block;font:600 .75rem var(--body);letter-spacing:.08em;margin:1.4rem 0 .5rem}
+.box label.t:first-child{margin-top:0}
+.box input[type=text]{width:100%;padding:.85rem;border:1px solid #cdbfe8;border-radius:8px;font:400 1rem var(--body);background:#fff;color:var(--ink)}
+.opt{display:flex;gap:.6rem;align-items:center;margin:.5rem 0;padding:.95rem;border-radius:10px;background:#efe6ff;cursor:pointer;font-size:.88rem;border:2px solid transparent}
+.opt:has(input:checked){border-color:var(--p2);background:#e0d2fb}
+.box .pill{width:100%;margin:1.8rem 0 0;text-align:center}
+.err{color:#b3261e;font-size:.8rem;min-height:1.2em;margin-top:.8rem}
+#form .back{color:var(--gold2)}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
+.rv.rl{transform:translateX(-45px)}.rv.rr{transform:translateX(45px)}.rv.rz{transform:scale(.8)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.env,.click,.cap2,.pill,.pill::after,.name.shine{animation:none}.pola{opacity:1;transform:rotate(var(--r));animation:none!important}#fx{display:none}.class .ch{opacity:1;transform:none;animation:none!important}.playing .wave i{animation:none}}
+</style>
+</head>
+<body>
+<div id="fx"></div><div id="bar"></div>
+
+<div id="intro">
+  <svg class="cap" viewBox="0 0 64 48" fill="none"><path d="M32 4 2 18l30 14 30-14L32 4Z" fill="#f6e0a0" stroke="#d4af37"/><path d="M14 26v10c0 5 8 9 18 9s18-4 18-9V26l-18 8-18-8Z" fill="#8d72c4"/><path d="M58 20v16" stroke="#d4af37" stroke-width="2"/><circle cx="58" cy="38" r="3" fill="#d4af37"/></svg>
+  <h2>Estás invitado a la<br>ceremonia de graduación…</h2>
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Abrir invitación">
+    <div class="eb"></div>
+    <div class="letter">Estás invitado a la<br>ceremonia de<br>Graduación</div>
+    <div class="front"></div>
+    <div class="flap"></div>
+    <svg class="ribbon" viewBox="0 0 300 200" preserveAspectRatio="none"><path d="M0 0 150 112 300 0v22L150 140 0 22Z" fill="#4a1d8f"/><path d="M0 4 150 118 300 4" stroke="#f6e0a0" stroke-width="1.5" fill="none"/><circle cx="150" cy="118" r="14" fill="#d4af37" stroke="#f6e0a0" stroke-width="3"/><path d="M138 128 120 168l22-10 8 18 8-18 22 10-18-40Z" fill="#4a1d8f" opacity=".95"/></svg>
+  </div>
+  <div class="click" id="clk">Click para abrir</div>
+</div>
+
+<main class="stage">
+  <section id="dark">
+    <svg class="mini-env rv" viewBox="0 0 300 150"><rect x="6" y="40" width="288" height="104" rx="6" fill="#b59ee0"/><path d="M6 40 150 120 294 40v104H6Z" fill="#efe6ff"/><path d="M6 40 150 128 294 40" stroke="#4a1d8f" stroke-width="7" fill="none"/><rect x="60" y="2" width="180" height="70" fill="#fbf7ee" rx="3" stroke="#d4af37"/><text x="150" y="30" text-anchor="middle" font-size="11" fill="#444" font-family="serif">Estás invitado a la</text><text x="150" y="46" text-anchor="middle" font-size="11" fill="#444" font-family="serif">ceremonia de</text><text x="150" y="64" text-anchor="middle" font-size="17" fill="#9a7416" font-family="cursive">Graduación</text><circle cx="150" cy="122" r="11" fill="#d4af37" stroke="#f6e0a0" stroke-width="3"/></svg>
+
+    <svg class="cap2" viewBox="0 0 64 48" fill="none"><path d="M32 4 2 18l30 14 30-14L32 4Z" fill="#f6e0a0" stroke="#d4af37"/><path d="M14 26v10c0 5 8 9 18 9s18-4 18-9V26l-18 8-18-8Z" fill="#8d72c4"/><path d="M58 20v16" stroke="#d4af37" stroke-width="2"/><circle cx="58" cy="38" r="3" fill="#d4af37"/></svg>
+    <div class="eyebrow rv">Promoción 2026-II</div>
+    <div class="class rv" id="innova">“INNOVA”</div>
+    <h1 class="name shine rv"><span>Luciana Beatriz</span><span class="ap">Huamaní Gabriel</span></h1>
+    <div class="sep rv"></div>
+    <p class="grad rv"><small>Egresada de la carrera de</small><b>Ingeniería de Sistemas<br>e Informática</b></p>
+
+    <div class="polas">
+      <div class="pola p1" data-cap="Lo logramos"><div class="ph" data-i="0">🎓</div></div>
+      <div class="pola p2" data-cap="Mi esfuerzo"><div class="ph" data-i="1">🎓</div></div>
+      <div class="pola p3" data-cap="Gracias a todos"><div class="ph" data-i="2">🎓</div></div>
+    </div>
+
+    <div class="player rv" id="player">
+      <div class="wave" id="wave"></div>
+      <div class="ctrl"><span>⏮</span><button class="playbtn" id="pb" aria-label="Reproducir">▶</button><span>⏭</span></div>
+    </div>
+
+    <div class="celebra rv">Queremos celebrar contigo</div>
+    <p class="dia rv">Este día tan especial</p>
+    <div class="timer rv">
+      <div><span id="d">0</span><small>Días</small></div>
+      <div><span id="h">00</span><small>Horas</small></div>
+      <div><span id="m">00</span><small>Min</small></div>
+      <div><span id="s">00</span><small>Seg</small></div>
+    </div>
+
+    <div id="vid" style="display:none">
+      <div class="sep rv"></div>
+      <div class="eyebrow rv">Un detalle para ti</div>
+      <h3 class="gold rv">Mira nuestro video</h3>
+      <div class="vbox rv" id="vbox"></div>
+      <a class="vlink rv" id="vlink" target="_blank" rel="noopener" href="#">¿No carga? Ábrelo aquí ↗</a>
+    </div>
+  </section>
+
+  <section id="light">
+    <div class="blk rv">
+      <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="#9a7416" stroke-width="2"><rect x="10" y="14" width="44" height="40" rx="4" fill="#efe6ff"/><path d="M10 26h44M22 8v10M42 8v10"/><circle cx="32" cy="40" r="6" fill="#2a0f58"/></svg>
+      <h3><i>Día &amp; Hora</i></h3>
+      <p class="date">Viernes · 8 de enero de 2027</p>
+      <p class="date">5:00 PM</p>
+    </div>
+
+    <div class="blk rv">
+      <svg class="icon" viewBox="0 0 64 64" fill="#efe6ff" stroke="#9a7416" stroke-width="2"><path d="M32 6c-11 0-19 8-19 18 0 14 19 34 19 34s19-20 19-34c0-10-8-18-19-18Z"/><circle cx="32" cy="24" r="7" fill="#2a0f58"/></svg>
+      <h3><i>Ubicación</i></h3>
+      <p>Fundo Las Palmeras</p>
+      <a class="pill" id="maps" target="_blank" rel="noopener" href="#">Ver ubicación en maps</a>
+    </div>
+
+    <div class="blk rv">
+      <h3><i>Vestimenta</i></h3>
+      <p class="date">Formal</p>
+    </div>
+
+    <div class="blk rv" style="margin-bottom:2rem">
+      <svg class="icon" viewBox="0 0 64 64" fill="#efe6ff" stroke="#9a7416" stroke-width="2"><rect x="8" y="18" width="48" height="34" rx="3"/><path d="m8 20 24 18 24-18"/><path d="m24 40 5 5 11-11" stroke-width="3"/></svg>
+      <h3><i>Confirma tu asistencia</i></h3>
+      <button class="pill" id="open-form">Click aquí</button>
+    </div>
+    <span class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})">Volver al inicio</span>
+  </section>
+</main>
+
+<div id="form">
+  <div class="in">
+    <p class="msg">Me haría muy feliz contar con tu presencia en este día tan especial. Por favor confirma tu asistencia antes del <b id="lim"></b>.</p>
+    <div class="box">
+      <label class="t" for="nom">Nombre y apellido</label>
+      <input type="text" id="nom" autocomplete="name">
+
+      <label class="t">¿Asistirás a la celebración?</label>
+      <label class="opt"><input type="radio" name="as" value="sí"> Sí, no me lo perdería</label>
+      <label class="opt"><input type="radio" name="as" value="no"> Lamentablemente no podré asistir</label>
+
+      <div class="err" id="err"></div>
+      <button class="pill" id="send">Enviar por WhatsApp</button>
+    </div>
+    <span class="back" id="close-form">Volver atrás</span>
+  </div>
+</div>
+
+<script>
+/* ================= EDITA AQUÍ ================= */
+var FECHA    = new Date('2027-01-08T17:00:00');
+var WHATSAPP = '51938925170';          // 51 (Perú) + tu número
+var LIMITE   = '2 de enero de 2027';
+var LUGAR    = 'Fundo Las Palmeras';   // agrega distrito/ciudad para mejor mapa
+var FOTOS    = ['./LO%20LOGRAMOS.jpeg', './MI%20ESFEURZO.jpeg', './IMG%20LO%20LOGRAMOS.jpeg'];
+var MUSICA   = './Unstoppable%20-%20Sia%20(Piano%20%26%20Cello%20Cover)%20The%20Piano%20Guys.mp3';
+var VIDEO    = '';                     // link del video: YouTube, o archivo .mp4 directo
+/* ============================================== */
+
+var $ = function(id){ return document.getElementById(id); };
+$('lim').textContent = LIMITE;
+$('maps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(LUGAR);
+
+FOTOS.forEach(function(u,i){
+  if(!u) return;
+  var el = document.querySelector('.ph[data-i="'+i+'"]');
+  if(el) el.innerHTML = '<img src="'+u+'" alt="Foto de Luciana">';
+});
+
+/* video */
+if(VIDEO){
+  $('vid').style.display = 'block';
+  $('vlink').href = VIDEO;
+  var yt = VIDEO.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
+  $('vbox').innerHTML = yt
+    ? '<iframe src="https://www.youtube.com/embed/'+yt[1]+'" title="Video" allow="accelerometer;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe>'
+    : '<video src="'+VIDEO+'" controls playsinline preload="metadata"></video>';
+}
+
+/* sobre */
+var env = $('env'), opened = false;
+function openEnv(){
+  if(opened) return; opened = true;
+  env.classList.add('open'); $('clk').style.visibility = 'hidden'; setTimeout(confetti,700);
+  setTimeout(function(){ $('intro').classList.add('gone'); document.body.style.overflow=''; reveal(); }, 2300);
+}
+document.body.style.overflow = 'hidden';
+env.addEventListener('click', openEnv);
+env.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' ') openEnv(); });
+$('clk').addEventListener('click', openEnv);
+
+var io = new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:.1});
+function reveal(){ startFx(); document.querySelectorAll('.rv,.pola').forEach(function(el,i){ el.style.transitionDelay=(i%4)*0.08+'s'; io.observe(el); }); }
+
+/* ondas */
+var html = '';
+for(var i=0;i<46;i++){ var h = 6 + Math.round(Math.abs(Math.sin(i*0.7)*Math.cos(i*0.23))*26); html += '<i style="--h:'+h+'px;--d:'+((i%9)/18).toFixed(2)+'"></i>'; }
+$('wave').innerHTML = html;
+var audio = MUSICA ? new Audio(MUSICA) : null; if(audio) audio.loop = true;
+$('pb').addEventListener('click', function(){
+  var on = !$('player').classList.contains('playing');
+  $('player').classList.toggle('playing', on);
+  this.textContent = on ? '❚❚' : '▶';
+  if(audio){ on ? audio.play().catch(function(){}) : audio.pause(); }
+});
+
+/* cuenta regresiva */
+function tick(){
+  var t = Math.max(0, FECHA - new Date()), p = function(n){ return String(n).padStart(2,'0'); };
+  $('d').textContent = Math.floor(t/864e5);
+  $('h').textContent = p(Math.floor(t%864e5/36e5));
+  $('m').textContent = p(Math.floor(t%36e5/6e4));
+  $('s').textContent = p(Math.floor(t%6e4/1e3));
+  if($('s').animate) $('s').animate([{transform:'scale(1.3)',color:'#fff'},{transform:'scale(1)'}],{duration:450});
+}
+tick(); setInterval(tick,1000);
+
+/* formulario */
+$('open-form').addEventListener('click', function(){ $('form').classList.add('show'); });
+$('close-form').addEventListener('click', function(){ $('form').classList.remove('show'); });
+$('send').addEventListener('click', function(){
+  var nom = $('nom').value.trim(), as = document.querySelector('input[name=as]:checked');
+  if(!nom){ $('err').textContent = 'Escribe tu nombre y apellido.'; return; }
+  if(!as){ $('err').textContent = 'Indica si asistirás.'; return; }
+  $('err').textContent = '';
+  var msg = 'Hola Luciana 🎓 Soy ' + nom + '. ' +
+    (as.value==='sí' ? 'Confirmo mi asistencia a tu graduación (8 de enero de 2027).' : 'Lamentablemente no podré asistir.');
+  window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank');
+});
+
+/* ===== EFECTOS ===== */
+// INNOVA letra por letra
+(function(){
+  var el = $('innova'), t = el.textContent, h = '';
+  for(var i=0;i<t.length;i++){ var c=t[i], q=(c==='“'||c==='”'); h += '<span class="ch'+(q?' q':'')+'" style="--i:'+i+'">'+c+'</span>'; }
+  el.innerHTML = h; el.setAttribute('aria-label', t);
+})();
+// variantes de entrada
+document.querySelectorAll('#light .blk').forEach(function(b,i){ b.classList.add(i%2 ? 'rr' : 'rl'); });
+document.querySelectorAll('.player,.timer,.mini-env,.vbox').forEach(function(b){ b.classList.add('rz'); });
+// fotos: tocar para agrandar
+document.querySelectorAll('.pola').forEach(function(p){
+  p.addEventListener('click', function(e){ e.stopPropagation(); var z = p.classList.contains('zoom'); document.querySelectorAll('.pola.zoom').forEach(function(x){x.classList.remove('zoom');}); if(!z) p.classList.add('zoom'); });
+});
+document.addEventListener('click', function(){ document.querySelectorAll('.pola.zoom').forEach(function(x){x.classList.remove('zoom');}); });
+// partículas doradas
+var fxOn = false;
+function startFx(){
+  if(fxOn) return; fxOn = true;
+  var f = $('fx'), h = '';
+  for(var i=0;i<24;i++){
+    h += '<i style="left:'+(Math.random()*100).toFixed(1)+'%;--s:'+(3+Math.random()*6).toFixed(1)+'px;--t:'+(9+Math.random()*10).toFixed(1)+'s;--dl:-'+(Math.random()*14).toFixed(1)+'s;--dx:'+(Math.round(Math.random()*120-60))+'px"></i>';
+  }
+  f.innerHTML = h;
+}
+// confeti
+function confetti(){
+  if(!document.body.animate) return;
+  var cols = ['#d4af37','#f6e0a0','#d9c9f5','#8d72c4','#ffffff'];
+  for(var i=0;i<80;i++){
+    var c = document.createElement('div'); c.className = 'conf';
+    c.style.background = cols[i%cols.length]; if(i%3===0) c.style.borderRadius = '50%';
+    document.body.appendChild(c);
+    var a = Math.random()*Math.PI*2, d = 120 + Math.random()*320, x = Math.cos(a)*d, y = Math.sin(a)*d - 120;
+    var a2 = c.animate([
+      {transform:'translate(0,0) rotate(0)',opacity:1},
+      {transform:'translate('+x+'px,'+y+'px) rotate('+(Math.random()*720)+'deg)',opacity:1,offset:.55},
+      {transform:'translate('+(x*1.15)+'px,'+(y+420)+'px) rotate('+(Math.random()*1080)+'deg)',opacity:0}
+    ],{duration:1800+Math.random()*1200,easing:'cubic-bezier(.2,.7,.3,1)'});
+    a2.onfinish = (function(n){ return function(){ n.remove(); }; })(c);
+  }
+}
+// barra de progreso
+window.addEventListener('scroll', function(){
+  var h = document.documentElement.scrollHeight - innerHeight;
+  $('bar').style.width = (h>0 ? scrollY/h*100 : 0) + '%';
+}, {passive:true});
+</script>
+</body>
+</html>
